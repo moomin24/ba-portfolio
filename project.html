@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16553f">
+<title>Project reader · BA Portfolio</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css?v=brandstorm-seamless-3">
+<link rel="stylesheet" href="reader.css?v=1">
+<script src="reader.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true">BA</span> BA Portfolio</a>
+<nav class="nav" aria-label="Navigation"><a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="index.html#competitions">Competitions</a></nav>
+<div class="theme-switch" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div>
+</div></header>
+<main id="main" class="reader-wrap">
+<nav class="reader-crumb" aria-label="Breadcrumb"><a href="index.html#projects">← All projects</a><span aria-hidden="true">/</span><span id="crumb">Project</span></nav>
+<div class="reader-heading"><div><p class="reader-kicker">Project workspace</p><h1 id="project-title">Project reader</h1><p id="project-description" class="reader-description"></p></div></div>
+<div id="reader-error" class="reader-error" role="alert" hidden></div>
+<div id="workspace" class="reader-layout" hidden>
+<aside class="reader-sidebar"><h2>Project files</h2><nav id="file-list" aria-label="Project files"></nav></aside>
+<section class="reader-panel" aria-label="File viewer">
+<div class="reader-toolbar"><div class="reader-file-name"><span id="file-kind" class="reader-badge"></span><strong id="file-title"></strong></div>
+<div class="reader-actions"><a id="open-file" target="_blank" rel="noopener noreferrer">Open original ↗</a><a id="download-file" download>Download ↓</a></div></div>
+<div id="pdf-controls" class="pdf-controls" hidden>
+<button id="prev" type="button" aria-label="Previous page">‹</button><label>Page <input id="page-number" type="number" min="1" value="1" aria-label="Page number"></label><span id="page-count"></span><button id="next" type="button" aria-label="Next page">›</button>
+<span class="control-sep"></span><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="fit" type="button">Fit</button><button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+</div>
+<div id="viewer" class="reader-viewer" aria-live="polite"><p>Loading project files…</p></div>
+</section>
+</div>
+<noscript><p>JavaScript is required for the in-page reader. Please enable it to view project files.</p></noscript>
+</main>
+<footer><div class="wrap foot"><span>Nguyễn Quang Minh · Business Analyst Portfolio</span></div></footer>
+</body></html>

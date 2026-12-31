@@ -9,8 +9,18 @@
     "title": "Innocent Drinks",
     "cover": "assets/innocent-user-cover.webp",
     "preview": "assets/innocent-report-preview.webp",
-    "url": "https://docs.google.com/document/d/1W7Pd1QhnlYtdPVaIeruTGBUjQgC6rhkrSGbQgnKOSMs/edit?tab=t.a4pod2jyodxm",
-    "linkLabel": "Open Google Docs ↗"
+    "url": "project.html?id=innocent-drinks",
+    "linkLabel": "Explore project ↗",
+    "id": "innocent-drinks",
+    "description": "Enterprise Business Analysis · The Innocent Drinks Case Study",
+    "artifacts": [
+      {
+        "id": "report",
+        "type": "pdf",
+        "title": "Enterprise Business Analysis",
+        "path": "assets/innocent-business-analysis.pdf"
+      }
+    ]
   },
   {
     "title": "L’Oréal Brandstorm 2027",

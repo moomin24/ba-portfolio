@@ -20,11 +20,12 @@
     if (!project || typeof project.title !== "string" || !project.cover) throw new Error("Invalid project");
     const article = document.createElement("article");
     article.className = "card" + (project.preview ? " report-card" : "") + (project.style === "brand" ? " brand-card" : "");
-    const url = safeUrl(project.url);
+    const workspace = typeof project.id === 'string' && Array.isArray(project.artifacts) && project.artifacts.length ? 'project.html?id=' + encodeURIComponent(project.id) : null;
+    const url = safeUrl(workspace || project.url);
     const cover = document.createElement(url ? "a" : "div");
     cover.className = "cover" + (project.preview ? " report-cover" : "");
     if (url) {
-      cover.href = url; cover.target = "_blank"; cover.rel = "noopener noreferrer";
+      cover.href = url; if (!workspace) { cover.target = "_blank"; cover.rel = "noopener noreferrer"; }
       cover.setAttribute("aria-label", "Open " + project.title);
     }
     cover.append(image(project.cover, project.preview ? "cover-logo" : ""));
@@ -39,7 +40,7 @@
       const status = document.createElement("span"); status.className = "project-status"; status.textContent = project.status; body.append(status);
     }
     if (url) {
-      const link = document.createElement("a"); link.className = "more"; link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+      const link = document.createElement("a"); link.className = "more"; link.href = url; if (!workspace) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
       link.textContent = project.linkLabel || "View project ↗"; body.append(link);
     }
     article.append(cover, body); return article;
