@@ -72,3 +72,7 @@ footer::before,.section::before{top:0}
 /* Match the original Innocent artwork background edge to edge. */
 .project-grid .report-cover{background:#f7fbfc}
 .project-grid .report-cover .cover-logo{object-fit:cover;object-position:center;background:#f7fbfc}
+
+/* Clean the supplied Brandstorm banner's lower-left corner without changing its lettering. */
+.project-grid .brand-card .cover{position:relative}
+.project-grid .brand-card .cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("assets/brandstorm-corner.png") center / 100% 100% no-repeat;mask-image:radial-gradient(ellipse 24% 50% at left bottom,#000 0%,#000 65%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 24% 50% at left bottom,#000 0%,#000 65%,transparent 100%)}
