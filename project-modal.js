@@ -15,31 +15,7 @@ const tools=document.createElement("div");tools.className="modal-preview-tools";
 function button(label,aria){const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",aria);return b;}
 const prev=button("‹","Previous page"),next=button("›","Next page"),zoomButton=button("Zoom in","Zoom in"),fit=button("Fit page","Fit page");
 const count=document.createElement("span");count.className="modal-page-count";count.setAttribute("aria-live","polite");
-const pager=document.createElement("nav");pager.className="modal-pager";pager.setAttribute("aria-label","PDF page navigation");
-const label=document.createElement("span");label.className="pager-label";label.textContent="Page";
-const current=document.createElement("span");current.className="pager-current";
-const divider=document.createElement("span");divider.className="pager-divider";divider.textContent="/";
-const total=document.createElement("span");total.className="pager-total";
-count.replaceChildren(label,current,divider,total);
-const progress=document.createElement("div");progress.className="pager-progress";progress.setAttribute("aria-label","Jump to page");
-const zoomControls=document.createElement("div");zoomControls.className="pager-zoom";
-pager.append(prev,count,next);zoomControls.append(zoomButton,fit);
-tools.append(pager,progress,zoomControls);
-function updatePager(){
- if(!active)return;
- current.textContent=String(page).padStart(2,"0");total.textContent=String(active.count).padStart(2,"0");
- if(progress.childElementCount!==active.count){
-  progress.replaceChildren();
-  for(let n=1;n<=active.count;n++){
-   const b=document.createElement("button");b.type="button";b.className="pager-step";b.setAttribute("aria-label","Go to page "+n);
-   b.onclick=()=>{if(active){page=n;zoom=1;showPage();}};progress.append(b);
-  }
- }
- Array.from(progress.children).forEach((b,i)=>{
-  if(i+1===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
-  b.classList.toggle("is-past",i+1<page);
- });
-}
+tools.append(prev,count,next,zoomButton,fit);
 const viewport=document.createElement("div");viewport.className="modal-page-viewport";
 preview.append(tools,viewport);dialog.append(bar,preview,frame);document.body.append(dialog);
 let trigger=null,active=null,page=1,zoom=1,sequence=0;const configs=new Map(),images=new Map();
@@ -57,7 +33,7 @@ function layout(){
 }
 function showPage(){
  if(!active)return;const token=++sequence,c=active;
- updatePager();prev.disabled=page<=1;next.disabled=page>=c.count;
+ count.textContent="Page "+page+" / "+c.count;prev.disabled=page<=1;next.disabled=page>=c.count;
  zoomButton.disabled=zoom>=3;fit.disabled=zoom===1;
  const im=getImage(pageUrl(c,page),"high");im.alt=title.textContent+", page "+page+" of "+c.count;
  viewport.replaceChildren(im);viewport.scrollTop=0;viewport.scrollLeft=0;layout();

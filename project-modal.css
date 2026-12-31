@@ -54,31 +54,3 @@
 .project-modal-actions{flex-wrap:wrap;justify-content:flex-end}
 .project-modal-close{flex-shrink:0}
 @media(max-width:600px){.modal-page-viewport{padding:6px}.project-modal-actions{gap:7px}.modal-preview-tools{padding:5px;gap:5px}.modal-preview-tools button{padding:5px 7px;font-size:12px}}
-
-/* Compact, editorial page navigator */
-.modal-preview-tools{justify-content:space-between;gap:12px;padding:9px 16px}
-.modal-pager,.pager-zoom{display:flex;align-items:center;gap:7px}
-.modal-pager{padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
-.modal-pager button{width:32px;height:32px;padding:0;border:0;border-radius:50%;font:600 22px/1 system-ui,sans-serif;background:var(--white);color:var(--green)}
-.modal-pager button:disabled{background:transparent;opacity:.35}
-.modal-page-count{display:inline-flex;align-items:baseline;gap:5px;padding:0 5px;white-space:nowrap;font:650 14px/1.2 system-ui,sans-serif}
-.pager-label{font-size:10px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px}
-.pager-current{color:var(--green);font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
-.pager-divider,.pager-total{color:var(--muted);font-variant-numeric:tabular-nums}
-.pager-progress{display:flex;align-items:center;gap:3px;flex:1;max-width:260px;min-width:80px}
-.modal-preview-tools .pager-step{position:relative;flex:1;min-width:0;height:28px;padding:0;border:0;border-radius:5px;background:transparent;cursor:pointer}
-.pager-step::after{content:"";position:absolute;left:0;right:0;top:12px;height:4px;border-radius:999px;background:var(--line)}
-.pager-step.is-past::after{background:#77a88a}
-.pager-step[aria-current=page]::after{background:var(--green);height:6px;top:11px}
-.pager-step:hover::after{background:var(--green)}
-.pager-zoom button{white-space:nowrap}
-.modal-preview-tools button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-@media(max-width:600px){
- .modal-preview-tools{gap:5px;padding:5px 8px}
- .modal-pager button{width:27px;height:27px;font-size:18px}
- .pager-progress{order:3;flex-basis:100%;max-width:none;gap:3px}
- .modal-preview-tools .pager-step{height:14px}
- .pager-step::after{top:5px;height:3px}.pager-step[aria-current=page]::after{top:4px;height:5px}
- .pager-label{font-size:9px}.pager-current{font-size:16px}
- .pager-zoom button{padding:5px 7px}
-}
