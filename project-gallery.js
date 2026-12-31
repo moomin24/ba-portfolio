@@ -1,8 +1,8 @@
 /* Edit projects.json to add or reorder cards. Static HTML remains as a no-JS fallback. */
 (function () {
   "use strict";
-  const grid = document.querySelector(".project-grid");
-  if (!grid) return;
+  const grids = { ba: document.querySelector('[data-gallery="ba"]'), competition: document.querySelector('[data-gallery="competition"]') };
+  if (!grids.ba || !grids.competition) return;
   function safeUrl(value) {
     if (!value || typeof value !== "string") return null;
     try {
@@ -48,8 +48,9 @@
     .then(response => { if (!response.ok) throw new Error("Project list unavailable"); return response.json(); })
     .then(projects => {
       if (!Array.isArray(projects) || !projects.length) return;
-      const cards = projects.map(makeCard);
-      grid.replaceChildren(...cards);
+      const cards = { ba: [], competition: [] };
+      projects.forEach(project => { const category = project.category === "competition" ? "competition" : "ba"; cards[category].push(makeCard(project)); });
+      Object.keys(grids).forEach(category => grids[category].replaceChildren(...cards[category]));
     })
     .catch(() => { /* Keep the static cards if the list cannot be loaded. */ });
 })();
