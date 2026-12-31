@@ -61,3 +61,10 @@
 .project-grid .card:not(.brand-card):not(.report-card) .cover{background:#e0ebd6}
 .project-grid .card:not(.brand-card):not(.report-card) .cover>img{object-fit:contain}
 @media(max-width:560px){.project-grid .cover{width:140px;flex:0 0 140px;align-self:center;min-height:0;aspect-ratio:1920 / 1077}.project-grid .card:not(.brand-card):not(.report-card) .cover>img{background:#e0ebd6}}
+
+/* Keep dividers aligned with the content, even on wide or zoomed displays. */
+header,footer,.section{position:relative;border:0}
+header::after,footer::before,.section::before{content:"";position:absolute;left:50%;transform:translateX(-50%);width:min(1160px,calc(100% - 64px));height:1px;background:var(--line);pointer-events:none}
+header::after{bottom:0}
+footer::before,.section::before{top:0}
+@media(max-width:760px){header::after,footer::before,.section::before{width:calc(100% - 32px)}}
