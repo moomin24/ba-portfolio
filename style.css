@@ -54,3 +54,10 @@
 /* Preserve the complete supplied Brandstorm artwork and its text. */
 .project-grid .brand-card .cover,.project-grid .brand-card .cover>img{background:#07112e}
 .project-grid .brand-card .cover>img{object-fit:contain}
+
+/* Match the artwork ratio so the Brandstorm cover fills the frame. */
+.project-grid .cover{aspect-ratio:1920 / 1077}
+.project-grid .brand-card .cover>img{object-fit:cover;object-position:center}
+.project-grid .card:not(.brand-card):not(.report-card) .cover{background:#e0ebd6}
+.project-grid .card:not(.brand-card):not(.report-card) .cover>img{object-fit:contain}
+@media(max-width:560px){.project-grid .cover{width:140px;flex:0 0 140px;align-self:center;min-height:0;aspect-ratio:1920 / 1077}.project-grid .card:not(.brand-card):not(.report-card) .cover>img{background:#e0ebd6}}
