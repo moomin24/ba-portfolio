@@ -50,3 +50,7 @@
 .project-grid .brand-card .cover{background:#eee2df}
 @media(max-width:960px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.project-grid{grid-template-columns:1fr;gap:12px}.project-grid .card{flex-direction:row;align-items:center}.project-grid .cover{width:112px;flex:0 0 112px;aspect-ratio:4 / 3;align-self:stretch;min-height:86px}.project-grid .cover>img{object-fit:contain;background:#e0ebd6}.project-grid .report-cover{background:#f1f5ed}.project-grid .cardbody{padding:12px;gap:4px}.project-grid .card h3{font-size:19px}.project-grid .more{font-size:13px}.project-grid .peek-paper{height:100%}}
+
+/* Preserve the complete supplied Brandstorm artwork and its text. */
+.project-grid .brand-card .cover,.project-grid .brand-card .cover>img{background:#07112e}
+.project-grid .brand-card .cover>img{object-fit:contain}
