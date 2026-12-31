@@ -73,11 +73,21 @@ footer::before,.section::before{top:0}
 .project-grid .report-cover{background:#f7fbfc}
 .project-grid .report-cover .cover-logo{object-fit:cover;object-position:center;background:#f7fbfc}
 
-/* Clean the supplied Brandstorm banner's lower-left corner without changing its lettering. */
-.project-grid .brand-card .cover{position:relative}
-.project-grid .brand-card .cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("assets/brandstorm-corner.png") center / 100% 100% no-repeat;mask-image:radial-gradient(ellipse 24% 50% at left bottom,#000 0%,#000 65%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 24% 50% at left bottom,#000 0%,#000 65%,transparent 100%)}
 
-/* Give the Brandstorm wordmark a little breathing room inside its cover. */
-.project-grid .brand-card .cover{display:grid;place-items:center;background:radial-gradient(ellipse at left bottom,#071a39 0%,#040a1b 55%,#040918 100%)}
-.project-grid .brand-card .cover>img{width:92%;height:92%;object-fit:contain}
-.project-grid .brand-card .cover::after{inset:4%}
+/* Brandstorm: a luminous wordmark on a seamless, restrained navy field. */
+.project-grid .brand-card .cover{
+  position:relative;display:grid;place-items:center;isolation:isolate;
+  background:radial-gradient(ellipse at 8% 110%,#103d79 0%,#0a1c41 29%,transparent 60%),
+             radial-gradient(ellipse at 100% 0%,#15335d 0%,transparent 42%),#050b1c;
+}
+.project-grid .brand-card .cover::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.32;
+  background:repeating-radial-gradient(ellipse at 108% 120%,transparent 0 15px,#4175aa 16px,transparent 17px 23px);
+  mask-image:linear-gradient(135deg,transparent 40%,#000 100%);
+}
+.project-grid .brand-card .cover>img{
+  position:relative;width:84%;height:84%;object-fit:contain;background:transparent;
+  mix-blend-mode:screen;filter:contrast(1.65) brightness(1.12);
+  clip-path:polygon(0 0,100% 0,100% 100%,12% 100%,12% 72%,0 72%);
+}
+.project-grid .brand-card .cover::after{content:none}
