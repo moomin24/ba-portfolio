@@ -41,3 +41,16 @@
  .embedded .reader-viewer{padding:6px}
 }
 @media(max-width:600px){.project-modal{width:calc(100vw - 16px);height:calc(100dvh - 24px)}}
+
+/* The preview uses pre-rendered pages; the original PDF remains available separately. */
+.project-modal [hidden]{display:none!important}
+.modal-preview{display:flex;flex-direction:column;flex:1;min-height:0;background:var(--paper)}
+.modal-preview-tools{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--white)}
+.modal-preview-tools button{font:650 14px/1.2 system-ui,sans-serif;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--paper);color:var(--ink);cursor:pointer}
+.modal-preview-tools button:disabled{opacity:.45;cursor:default}
+.modal-page-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.modal-page-viewport{flex:1;min-height:0;overflow:auto;display:flex;padding:12px;overscroll-behavior:contain}
+.modal-page-image{display:block;flex:none;margin:auto;max-width:none;max-height:none;object-fit:contain;background:white;box-shadow:0 3px 16px #0003}
+.project-modal-actions{flex-wrap:wrap;justify-content:flex-end}
+.project-modal-close{flex-shrink:0}
+@media(max-width:600px){.modal-page-viewport{padding:6px}.project-modal-actions{gap:7px}.modal-preview-tools{padding:5px;gap:5px}.modal-preview-tools button{padding:5px 7px;font-size:12px}}

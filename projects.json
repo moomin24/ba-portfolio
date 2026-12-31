@@ -20,7 +20,14 @@
         "title": "Enterprise Business Analysis",
         "path": "assets/innocent-business-analysis.pdf"
       }
-    ]
+    ],
+    "pagePreview": {
+      "count": 12,
+      "pattern": "assets/innocent-pages/page-{page}.webp",
+      "width": 1275,
+      "height": 1650,
+      "pdf": "assets/innocent-business-analysis.pdf"
+    }
   },
   {
     "title": "L’Oréal Brandstorm 2027",
