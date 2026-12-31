@@ -2,6 +2,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const id=new URLSearchParams(location.search).get("id");
+const embedded=document.documentElement.classList.contains("embedded");
 const kindLabel={pdf:"PDF",slides:"Slides",code:"Code",link:"Link",file:"File",image:"Image"};
 let project,active,doc,page=1,zoom=1,renderTask,renderVersion=0,loadVersion=0,lib;
 function localOrWeb(value){
@@ -17,7 +18,7 @@ function updateControls(){
  $("page-count").textContent=doc?"/ "+doc.numPages:"";
  $("prev").disabled=!doc||page<=1;$("next").disabled=!doc||page>=doc.numPages;
  $("zoom-out").disabled=zoom<=0.5;$("zoom-in").disabled=zoom>=3;
- $("fit").textContent=zoom===1?"Fit":Math.round(zoom*100)+"%";
+ $("fit").textContent=zoom===1?"Fit page":Math.round(zoom*100)+"%";
 }
 async function render(){
  if(!doc)return;const version=++renderVersion;
@@ -25,8 +26,11 @@ async function render(){
  try{
   const pdfPage=await doc.getPage(page);if(version!==renderVersion)return;
   const base=pdfPage.getViewport({scale:1});
-  const area=$("viewer"),padding=parseFloat(getComputedStyle(area).paddingLeft)*2;
-  const fit=Math.max(100,area.clientWidth-padding)/base.width;
+  const area=$("viewer"),style=getComputedStyle(area);
+  const availableWidth=Math.max(1,area.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight));
+  const availableHeight=Math.max(1,area.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom));
+  const widthFit=availableWidth/base.width;
+  const fit=embedded?Math.min(widthFit,availableHeight/base.height):widthFit;
   const viewport=pdfPage.getViewport({scale:fit*zoom});
   const ratio=Math.min(window.devicePixelRatio||1,2);
   const canvas=document.createElement("canvas");canvas.width=Math.floor(viewport.width*ratio);canvas.height=Math.floor(viewport.height*ratio);

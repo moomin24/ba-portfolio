@@ -22,3 +22,22 @@
 @keyframes modal-enter{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.project-modal{width:calc(100vw - 16px);height:calc(100dvh - 24px);border-radius:13px}.project-modal-bar{padding:8px 10px;min-height:50px}.project-modal-actions{gap:8px}.project-modal-actions a{font-size:11px}.embedded .reader-wrap{padding:5px}.embedded .reader-toolbar,.embedded .pdf-controls{padding:8px}.embedded .reader-viewer{padding:5px}}
 @media(prefers-reduced-motion:reduce){.project-modal[open]{animation:none}}
+
+/* Fit the complete PDF page inside the preview, not just its width. */
+.project-modal{width:min(900px,90vw)}
+.embedded,.embedded body{height:100%;overflow:hidden}
+.embedded .reader-wrap{height:100%;display:flex;flex-direction:column;min-height:0;padding:10px}
+.embedded .reader-layout:not([hidden]){flex:1;min-height:0;align-items:stretch}
+.embedded .reader-panel{display:flex;flex-direction:column;min-height:0}
+.embedded .reader-toolbar,.embedded .pdf-controls{flex-shrink:0}
+.embedded .reader-viewer{flex:1;min-height:0;overflow:auto;display:flex;padding:12px}
+.embedded .reader-viewer canvas{flex:none;margin:auto;max-width:none}
+.embedded .reader-viewer .reader-message{margin:auto}
+.embedded .reader-sidebar{overflow:auto;min-height:0}
+@media(max-width:760px){
+ .embedded .reader-layout:not([hidden]){display:flex;flex-direction:column;gap:6px}
+ .embedded .reader-panel{flex:1}
+ .embedded .reader-sidebar{flex-shrink:0}
+ .embedded .reader-viewer{padding:6px}
+}
+@media(max-width:600px){.project-modal{width:calc(100vw - 16px);height:calc(100dvh - 24px)}}
