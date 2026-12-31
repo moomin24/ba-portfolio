@@ -21,6 +21,8 @@ Website tĩnh bằng HTML và CSS, không cần cài thư viện hay trả phí 
 
 ## Cập nhật
 
-Sửa file HTML trực tiếp bằng nút bút chì trên GitHub hoặc tải file đã sửa lên rồi commit. GitHub Pages sẽ tự triển khai bản mới. Muốn thêm dự án, sao chép một trang case study, đổi nội dung và thêm thẻ liên kết trong index.html. Chỉnh màu chung trong style.css.
+Danh sách dự án nằm trong `projects.json`. Để thêm một thẻ, tải ảnh vào `assets/`, rồi sao chép một mục trong mảng JSON và đổi `title`, `cover`, `url`, `linkLabel`. Có thể bỏ `url` nếu dự án chưa có trang để mở. Thêm `"status": "In progress"` cho dự án đang làm. Lưới tự xuống hàng. `preview` là ảnh bìa báo cáo dùng cho hiệu ứng rê chuột; trường này không bắt buộc.
+
+Giữ dấu phẩy giữa các mục JSON. Sau khi commit, GitHub Pages tự triển khai. Nếu mở index.html trực tiếp không qua máy chủ, trang dùng các thẻ HTML dự phòng.
 
 Trước khi công khai tài liệu bổ sung, kiểm tra quyền chia sẻ. Bản này không liên kết tới tài liệu Google Docs riêng tư và không chứa kết quả triển khai giả. Có thể thêm CV hoặc email liên hệ khi đã sẵn sàng công khai.

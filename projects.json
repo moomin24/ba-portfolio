@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Mộc An Beverages",
+    "cover": "assets/moc-an-cover.svg",
+    "url": "https://docs.google.com/document/d/1W7Pd1QhnlYtdPVaIeruTGBUjQgC6rhkrSGbQgnKOSMs/edit?tab=t.ee3hsgp4ho23",
+    "linkLabel": "Open Google Docs ↗"
+  },
+  {
+    "title": "Innocent Drinks",
+    "cover": "assets/innocent-user-cover.webp",
+    "preview": "assets/innocent-report-preview.webp",
+    "url": "https://docs.google.com/document/d/1W7Pd1QhnlYtdPVaIeruTGBUjQgC6rhkrSGbQgnKOSMs/edit?tab=t.a4pod2jyodxm",
+    "linkLabel": "Open Google Docs ↗"
+  },
+  {
+    "title": "L’Oréal Brandstorm 2027",
+    "cover": "assets/brandstorm-2027.svg",
+    "style": "brand",
+    "status": "In progress",
+    "url": "https://brandstorm.loreal.com/en",
+    "linkLabel": "Competition site ↗"
+  }
+]

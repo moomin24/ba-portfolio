@@ -38,3 +38,15 @@
 .report-card:hover .cover-logo,.report-card:focus-within .cover-logo{transform:scale(.98);opacity:.45}
 @media(hover:none){.report-peek{opacity:1;transform:none}.peek-paper{transform:none}.report-card:hover .cover-logo{opacity:1}}
 @media(prefers-reduced-motion:reduce){.report-peek,.peek-paper,.cards .report-cover .cover-logo{transition:none!important;transform:none!important}}
+
+/* Compact, expandable project gallery */
+.project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.project-grid .card{min-width:0;border-radius:15px}
+.project-grid .cardbody{padding:15px 17px 17px;gap:5px}
+.project-grid .card h3{font-size:clamp(20px,2vw,25px);margin:0;overflow-wrap:anywhere}
+.project-grid .more{font-size:14px;line-height:1.45}
+.project-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:var(--muted);margin:1px 0 4px}
+.project-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#729344}
+.project-grid .brand-card .cover{background:#eee2df}
+@media(max-width:960px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.project-grid{grid-template-columns:1fr;gap:12px}.project-grid .card{flex-direction:row;align-items:center}.project-grid .cover{width:112px;flex:0 0 112px;aspect-ratio:4 / 3;align-self:stretch;min-height:86px}.project-grid .cover>img{object-fit:contain;background:#e0ebd6}.project-grid .report-cover{background:#f1f5ed}.project-grid .cardbody{padding:12px;gap:4px}.project-grid .card h3{font-size:19px}.project-grid .more{font-size:13px}.project-grid .peek-paper{height:100%}}
