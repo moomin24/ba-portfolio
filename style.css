@@ -68,3 +68,7 @@ header::after,footer::before,.section::before{content:"";position:absolute;left:
 header::after{bottom:0}
 footer::before,.section::before{top:0}
 @media(max-width:760px){header::after,footer::before,.section::before{width:calc(100% - 32px)}}
+
+/* Match the original Innocent artwork background edge to edge. */
+.project-grid .report-cover{background:#f7fbfc}
+.project-grid .report-cover .cover-logo{object-fit:cover;object-position:center;background:#f7fbfc}
