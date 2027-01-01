@@ -38,5 +38,22 @@
     "url": "https://brandstorm.loreal.com/en",
     "linkLabel": "Competition site ↗",
     "category": "competition"
+  },
+  {
+    "title": "Supermarket Management System",
+    "id": "supermarket-management-system",
+    "category": "coursework",
+    "cover": "assets/supermarket-system-cover.svg",
+    "url": "project.html?id=supermarket-management-system",
+    "linkLabel": "Read full report ↗",
+    "description": "Enterprise Information Systems · Group coursework · Systems Analyst: process modelling and use cases",
+    "artifacts": [
+      {
+        "id": "report",
+        "type": "pdf",
+        "title": "Supermarket Management System · Full report (63 pages)",
+        "path": "assets/supermarket-management-system.pdf"
+      }
+    ]
   }
 ]
