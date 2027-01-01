@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#16553f"/><text x="32" y="39" font-family="system-ui" font-size="22" font-weight="700" text-anchor="middle" fill="#d2ee79">MQ</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Minh’s Portfolio symbol">
+<defs><linearGradient id="base" x2="1" y2="1"><stop stop-color="#214f42"/><stop offset="1" stop-color="#102e29"/></linearGradient><linearGradient id="r" x2="1" y2="1"><stop stop-color="#e7f6a6"/><stop offset="1" stop-color="#a7d668"/></linearGradient></defs>
+<rect width="64" height="64" rx="17" fill="url(#base)"/>
+<path d="M32 8 53 20 42 27 32 21 22 27 11 20Z" fill="url(#r)"/>
+<path d="M53 20V43L32 56V43L42 37V27Z" fill="#75bb8d"/>
+<path d="M32 56 11 43V20L22 27V37L32 43Z" fill="#b8e995"/>
+<path d="m32 8 21 12-11 7-10-6 10-1Z" fill="#d5ed83"/>
+<path d="m11 20 11 7v10l-6-9Z" fill="#e0f3ad"/>
+<path d="m32 43 10-6 11 6-21 13Z" fill="#4c9e77"/>
+</svg>
