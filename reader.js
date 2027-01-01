@@ -18,7 +18,7 @@ function updateControls(){
  $("page-count").textContent=doc?"/ "+doc.numPages:"";
  $("prev").disabled=!doc||page<=1;$("next").disabled=!doc||page>=doc.numPages;
  $("zoom-out").disabled=zoom<=0.5;$("zoom-in").disabled=zoom>=3;
- $("fit").textContent=zoom===1?"Fit page":Math.round(zoom*100)+"%";
+ $("fit").textContent="⛶";$("fit").setAttribute("aria-label","Fit page");$("fit").title="Fit page · "+Math.round(zoom*100)+"%";
 }
 async function render(){
  if(!doc)return;const version=++renderVersion;
