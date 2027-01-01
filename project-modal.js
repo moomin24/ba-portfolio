@@ -13,7 +13,7 @@ const frame=document.createElement("iframe");frame.className="project-modal-fram
 const preview=document.createElement("section");preview.className="modal-preview";preview.hidden=true;preview.setAttribute("aria-label","PDF preview");
 const tools=document.createElement("div");tools.className="modal-preview-tools";
 function button(label,aria){const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",aria);return b;}
-const prev=button("‹","Previous page"),next=button("›","Next page"),zoomButton=button("Zoom in","Zoom in"),fit=button("Fit page","Fit page");
+const prev=button("‹","Previous page"),next=button("›","Next page"),zoomButton=button("+","Zoom in"),fit=button("⛶","Fit page");
 const count=document.createElement("span");count.className="modal-page-count";count.setAttribute("aria-live","polite");
 tools.append(prev,count,next,zoomButton,fit);
 const viewport=document.createElement("div");viewport.className="modal-page-viewport";
