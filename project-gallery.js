@@ -1,8 +1,8 @@
 /* Edit projects.json to add or reorder cards. Static HTML remains as a no-JS fallback. */
 (function () {
   "use strict";
-  const grids = { ba: document.querySelector('[data-gallery="ba"]'), competition: document.querySelector('[data-gallery="competition"]') };
-  if (!grids.ba || !grids.competition) return;
+  const grids = { ba: document.querySelector('[data-gallery="ba"]'), research: document.querySelector('[data-gallery="research"]'), competition: document.querySelector('[data-gallery="competition"]') };
+  if (!grids.ba || !grids.research || !grids.competition) return;
   function safeUrl(value) {
     if (!value || typeof value !== "string") return null;
     try {
@@ -49,8 +49,8 @@
     .then(response => { if (!response.ok) throw new Error("Project list unavailable"); return response.json(); })
     .then(projects => {
       if (!Array.isArray(projects) || !projects.length) return;
-      const cards = { ba: [], competition: [] };
-      projects.forEach(project => { const category = project.category === "competition" ? "competition" : "ba"; cards[category].push(makeCard(project)); });
+      const cards = { ba: [], research: [], competition: [] };
+      projects.forEach(project => { const category = project.category === "competition" ? "competition" : project.category === "research" ? "research" : "ba"; cards[category].push(makeCard(project)); });
       Object.keys(grids).forEach(category => grids[category].replaceChildren(...cards[category]));
     })
     .catch(() => { /* Keep the static cards if the list cannot be loaded. */ });
